@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
 
@@ -10,6 +11,21 @@ namespace Roslynator;
 
 internal static class SymbolUtility
 {
+    public static bool HasStructLayoutAttributeWithExplicitKind(INamedTypeSymbol typeSymbol)
+    {
+        AttributeData? attribute = typeSymbol.GetAttribute(MetadataNames.System_Runtime_InteropServices_StructLayoutAttribute);
+
+        if (attribute is not null)
+        {
+            TypedConstant typedConstant = attribute.ConstructorArguments.SingleOrDefault(shouldThrow: false);
+
+            return typedConstant.Type?.HasMetadataName(MetadataNames.System_Runtime_InteropServices_LayoutKind) == true
+                && (((LayoutKind)typedConstant.Value!) == LayoutKind.Explicit);
+        }
+
+        return false;
+    }
+
     public static bool IsPublicStaticReadOnly(IFieldSymbol fieldSymbol, string? name = null)
     {
         return fieldSymbol?.DeclaredAccessibility == Accessibility.Public

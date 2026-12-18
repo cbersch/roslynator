@@ -7908,6 +7908,32 @@ string s = """
     </Samples>
   </Analyzer>
   <Analyzer>
+    <Id>RCS1269</Id>
+    <Identifier>UseFieldKeyword</Identifier>
+    <Title>Use field keyword</Title>
+    <DefaultSeverity>Info</DefaultSeverity>
+    <IsEnabledByDefault>false</IsEnabledByDefault>
+    <MinLanguageVersion>14.0</MinLanguageVersion>
+    <Summary>Use the compiler-synthesized backing field instead of a private field used exclusively by a property.</Summary>
+    <Samples>
+      <Sample>
+        <Before><![CDATA[private int _value;
+
+public int Value
+{
+    get => _value;
+    set => _value = Math.Max(0, value);
+}]]></Before>
+        <After><![CDATA[public int Value
+{
+    get => field;
+    set => field = Math.Max(0, value);
+}]]></After>
+      </Sample>
+    </Samples>
+    <Remarks>This proof-of-concept analyzer only handles class properties whose backing field has no initializer, attributes, readonly or volatile modifier, or references outside the property's accessor bodies. Every accessor must have an explicit body that uses the backing field. It does not rewrite references through another instance, nameof expressions, or nested functions. Ambiguous backing fields, unescaped field identifiers, records, types with explicit layout, preprocessor directives, and partial types spanning multiple documents are excluded. Like RCS1085, type-level Serializable and non-explicit StructLayout attributes do not prevent the diagnostic.</Remarks>
+  </Analyzer>
+  <Analyzer>
     <Id>RCS9001</Id>
     <Identifier>UsePatternMatching</Identifier>
     <Title>Use pattern matching</Title>

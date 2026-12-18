@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add proof-of-concept analyzer "Use field keyword" ([RCS1269](https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1269)), with a code fix for C# 14. Disabled by default; only uninitialized private backing fields used exclusively in a class property's accessor bodies are eligible. The code fix preserves expression-bodied properties, including lazy initialization with `??=`, and uses shared member-removal logic to avoid leaving blank lines behind. Related to [#1705](https://github.com/dotnet/roslynator/issues/1705).
+  - Match RCS1085's type-attribute policy: exclude explicit layout, but allow `[Serializable]` and non-explicit `[StructLayout]`. Field attributes remain excluded.
+
 ## [5.1.0] - 2026-12-13
 
 ### Added

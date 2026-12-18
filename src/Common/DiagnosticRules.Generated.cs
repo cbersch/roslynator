@@ -3323,5 +3323,17 @@ namespace Roslynator
             helpLinkUri:        DiagnosticIdentifiers.SimplifyNumericComparison, 
             customTags:         []);
 
+        /// <summary>RCS1269</summary>
+        public static readonly DiagnosticDescriptor UseFieldKeyword = DiagnosticDescriptorFactory.Create(
+            id:                 DiagnosticIdentifiers.UseFieldKeyword, 
+            title:              "Use field keyword", 
+            messageFormat:      "Use field keyword", 
+            category:           DiagnosticCategories.Roslynator, 
+            defaultSeverity:    DiagnosticSeverity.Info, 
+            isEnabledByDefault: false, 
+            description:        null, 
+            helpLinkUri:        DiagnosticIdentifiers.UseFieldKeyword, 
+            customTags:         []);
+
     }
 }
